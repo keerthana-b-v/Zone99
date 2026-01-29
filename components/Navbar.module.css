@@ -1,0 +1,110 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background-color: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Simple CSS Logo Placeholder for now */
+.logoIcon {
+    width: 40px;
+    height: 40px;
+    background-color: #333;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.logoText {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    /* Dark text as per image */
+    letter-spacing: -0.5px;
+}
+
+.logoText span {
+    color: #ffd700;
+}
+
+.navLinks {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+}
+
+.navLink {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.navLink:hover {
+    color: #ffd700;
+}
+
+.callButton {
+    background: linear-gradient(90deg, #ffd700 0%, #ffaa00 100%);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    color: #333;
+    box-shadow: 0 4px 15px rgba(255, 170, 0, 0.4);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s;
+}
+
+.callButton:hover {
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 1.5rem;
+        background-color: rgba(255, 255, 255, 0.95);
+        /* Slight background on mobile for readability */
+        backdrop-filter: blur(5px);
+    }
+
+    .navLinks {
+        display: none;
+        /* Hide links on mobile for now */
+    }
+
+    .logoText {
+        font-size: 1.2rem;
+    }
+
+    .logoIcon {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .callButton {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}

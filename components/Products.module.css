@@ -1,0 +1,206 @@
+.section {
+    width: 100%;
+    padding: 8rem 2rem;
+    background: #f8f9fa;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.sectionTitle {
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.sectionSubtitle {
+    font-size: 1.2rem;
+    color: #666;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* --- UNIVERSAL GRID FIX --- */
+.grid {
+    display: grid;
+    /* minmax(240px, 1fr) ensures that on very narrow Samsungs (which are ~360px wide), 
+       the card fills the full width (1 column). 
+       On Tablets, it fits 2 or 3 columns automatically.
+    */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+    justify-items: center;
+    justify-content: center;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 1.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    /* Ensure card takes full grid cell width */
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+/* --- IMAGE ASPECT RATIO FIX --- */
+.imageWrapper {
+    width: 100%;
+    /* No more fixed height (250px). 
+       Use aspect-ratio: 4/3. This scales proportionally on ALL phones. */
+    height: auto;
+    aspect-ratio: 4/3;
+    background: #f4f6f9;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.imageWrapper::before {
+    content: '';
+    position: absolute;
+    width: 60%;
+    /* Relative width instead of px */
+    height: 60%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+}
+
+.card:hover .imageWrapper::before {
+    transform: translate(-50%, -50%) scale(1.5);
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.productImage {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.card:hover .productImage:not(#drone-end-target) {
+    transform: scale(1.1) translateY(-5px) rotate(-3deg);
+}
+
+/* Prevent the flying drone target from rotating on hover */
+.card:hover #drone-end-target {
+    transform: none !important;
+}
+
+.content {
+    padding: 0 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffd700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a2a3a;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1a2a3a;
+}
+
+.button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #1a2a3a;
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button svg {
+    transition: transform 0.3s ease;
+}
+
+.button:hover {
+    background: #ffd700;
+    color: #1a2a3a;
+    transform: rotate(90deg);
+}
+
+/* --- MOBILE SPECIFIC FIXES --- */
+@media (max-width: 768px) {
+    .section {
+        padding: 4rem 1rem;
+        /* Less padding on mobile */
+    }
+
+    .sectionTitle {
+        font-size: 2.5rem;
+    }
+
+    .grid {
+        gap: 1.5rem;
+    }
+
+    /* On really small phones (iPhone SE, old Samsung), force text smaller if needed */
+    .title {
+        font-size: 1.3rem;
+    }
+}
